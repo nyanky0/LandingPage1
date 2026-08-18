@@ -1,0 +1,30 @@
+name: sap-portfolio
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sap-portfolio-app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    environment:
+      - APP_ENV=${APP_ENV:-production}
+      - APP_DEBUG=${APP_DEBUG:-false}
+      - APP_KEY=${APP_KEY:-base64:iIhrUBmG8qkcUSI3+eW3NgHV2mBxA+nuI6GEsh/dVLI=}
+      - APP_URL=${APP_URL:-http://localhost:8080}
+      - DB_CONNECTION=${DB_CONNECTION:-sqlite}
+      - SESSION_DRIVER=${SESSION_DRIVER:-array}
+      - CACHE_STORE=${CACHE_STORE:-array}
+      - LOG_CHANNEL=${LOG_CHANNEL:-stderr}
+    volumes:
+      - portfolio_storage:/var/www/html/storage
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  portfolio_storage:

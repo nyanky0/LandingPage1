@@ -1,0 +1,17 @@
+# Folder view configuration files
+.DS_Store
+Thumbs.db
+
+# Workspace settings
+.vscode/
+.idea/
+.cursor/
+
+# OS generated files
+.AppleDouble
+.LSOverride
+
+# Ignore local .env or secret files in root if any
+*.env
+.env.*
+!.env.example
